@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEasy Store</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">ShopEasy</div>
+    <input type="text" placeholder="Search products..." id="searchInput">
+    <div class="nav-links">
+        <a href="#" id="homeLink">Home</a>
+        <a href="#" id="categoriesLink">Categories</a>
+        <a href="#" id="aboutUsLink">About Us</a>
+        <a href="#" id="contactUsLink">Contact Us</a>
+        <button id="cartBtn" class="cart-btn"><i class="fas fa-shopping-cart"></i> <span id="cartCount">0</span></button>
+        <button id="loginBtn" class="login-btn">Login</button>
+    </div>
+</nav>
+
+<div class="main-container" id="homePage" style="display: none;">
+    <div class="sidebar">
+        <h3>Categories</h3>
+        <div class="category-icon" data-category="all"><i class="fas fa-th-large"></i> All</div>
+        <div class="category-icon" data-category="electronics"><i class="fas fa-tv"></i> Electronics</div>
+        <div class="subcategory-icon" data-category="cameras" data-parent-category="electronics"><i class="fas fa-camera"></i> Cameras & Accessories</div>
+        <div class="subcategory-icon" data-category="powerbank" data-parent-category="electronics"><i class="fas fa-battery-half"></i> Powerbank</div>
+        <div class="subcategory-icon" data-category="storage" data-parent-category="electronics"><i class="fas fa-hdd"></i> Storage</div>
+        <div class="category-icon" data-category="fashion"><i class="fas fa-tshirt"></i> Fashion</div>
+        <div class="subcategory-icon" data-category="mens-wear" data-parent-category="fashion"><i class="fas fa-male"></i> Men's Wear</div>
+        <div class="subcategory-icon" data-category="womens-wear" data-parent-category="fashion"><i class="fas fa-female"></i> Women's Wear</div>
+        <div class="category-icon" data-category="mobile"><i class="fas fa-mobile-alt"></i> Mobile</div>
+        <div class="category-icon" data-category="beauty"><i class="fas fa-magic"></i> Beauty</div>
+        <div class="category-icon" data-category="grocery"><i class="fas fa-apple-alt"></i> Grocery</div>
+        <div class="category-icon" data-category="furniture"><i class="fas fa-couch"></i> Furniture</div>
+    </div>
+
+    <div class="product-gallery" id="productGallery"></div>
+</div>
+
+<div class="main-container about-us-container" id="aboutUsPage" style="display: none;">
+    <div class="about-us-content">
+        <h2>About ShopEasy</h2>
+        <p>Welcome to **ShopEasy**, your one-stop destination for hassle-free online shopping. We are dedicated to providing a seamless experience, a wide range of quality products, and unbeatable prices. Our mission is to make shopping easy, accessible, and enjoyable for everyone.</p>
+        <p>Founded in 2025, ShopEasy has grown from a simple idea into a trusted e-commerce platform. Our commitment to customer satisfaction drives every decision we make, from curating our product selection to ensuring a secure and efficient checkout process.</p>
+        
+        <div class="team-section">
+            <h3>Meet Our Team</h3>
+            <div class="team-member">
+                <img src="https://placehold.co/150x150" alt="Sai Kishore">
+                <h4>Sai Kishore</h4>
+                <p>Founder & CEO</p>
+            </div>
+            <div class="team-member">
+                <img src="https://placehold.co/150x150" alt="Sai ">
+                <h4>Sai </h4>
+                <p>Head of Operations</p>
+            </div>
+            <div class="team-member">
+                <img src="https://placehold.co/150x150" alt="Kishore    ">
+                <h4>Kishore </h4>
+                <p>Chief Technology Officer</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="main-container contact-us-container" id="contactUsPage" style="display: none;">
+    <div class="contact-us-content">
+        <h2>Contact Us</h2>
+        <p>Have a question or feedback? We'd love to hear from you. Fill out the form below, and we'll get back to you as soon as possible.</p>
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Your Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Your Message:</label>
+                <textarea id="message" name="message" rows="6" required></textarea>
+            </div>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+</div>
+
+<div class="main-container home1-container" id="home1Page">
+    <div class="promo-banner-section">
+        <div class="banner-card">
+            <img src="images/banners/Banner-1.png" alt="Summer Sale Banner">
+            </div>
+        <div class="banner-card">
+            <img src="images/banners/Banner-2.png" alt="New Arrivals Banner">
+            
+        </div>
+    </div>
+
+    <div class="product-section">
+        <div class="section-header">
+            <h2>Top Products</h2>
+            <a href="#"></a>
+        </div>
+        <div class="product-carousel">
+            <div class="product-gallery" id="topProductsGallery"></div>
+        </div>
+    </div>
+
+    <div class="product-section">
+        <div class="section-header">
+            <h2> Top Deals</h2>
+            <a href="#"></a>
+        </div>
+        <div class="product-carousel">
+            <div class="product-gallery" id="topDealsGallery"></div>
+        </div>
+    </div>
+
+    <div class="promo-banner-section">
+        <div class="banner-card">
+            <img src="images/banners/banner-3.png" alt="Limited Time Offer Banner">
+            
+        </div>
+    </div>
+</div>
+
+
+<div class="main-container profile-page" id="profilePage" style="display: none;">
+    <div class="profile-page-container">
+        <div class="profile-menu">
+            <div class="profile-info-header">
+                <img id="profileAvatar" src="https://placehold.co/60x60/ff6b6b/ffffff?text=U" alt="Profile Avatar">
+                <div class="profile-text">
+                    <p class="profile-name-small">Hello, </p>
+                    <p class="profile-name-large" id="menuProfileName">User</p>
+                </div>
+            </div>
+            <ul class="menu-list">
+                <li class="menu-item active" data-section="myProfile"><i class="fas fa-user-circle"></i> My Profile</li>
+                <li class="menu-item" data-section="orders"><i class="fas fa-box-open"></i> Orders</li>
+                <li class="menu-item" data-section="wishlist"><i class="fas fa-heart"></i> Wishlist</li>
+                <li class="menu-item" data-section="addresses"><i class="fas fa-map-marker-alt"></i> Addresses</li>
+                <li class="menu-item" data-section="reviews"><i class="fas fa-star"></i> My Reviews & Ratings</li>
+                <li class="menu-item" data-section="coupons"><i class="fas fa-tags"></i> Coupons</li>
+                <li class="menu-item" data-section="savedCards"><i class="fas fa-credit-card"></i> Saved Cards</li>
+            </ul>
+        </div>
+
+        <div class="profile-content-area">
+            <div id="myProfileSection" class="profile-section">
+                <div class="profile-content-header">
+                    <h3>My Profile</h3>
+                    <p id="profileEditBtn" class="edit-link">EDIT</p>
+                </div>
+                
+                <div id="profileView" class="profile-details-view">
+                     <div class="profile-photo-section">
+                        <img id="profileAvatarLarge" src="https://placehold.co/150x150/ff6b6b/ffffff?text=U" alt="Profile Avatar" class="profile-avatar-large">
+                        <input type="file" id="profilePhotoInput" style="display: none;" accept="image/*">
+                        <label for="profilePhotoInput" class="action-btn upload-photo-btn">Change Photo</label>
+                    </div>
+
+                    <div class="profile-details-row">
+                        <div class="detail-group">
+                            <label>FULL NAME</label>
+                            <p id="profileName"></p>
+                        </div>
+                        <div class="detail-group">
+                            <label>EMAIL ADDRESS</label>
+                            <p id="profileEmail"></p>
+                        </div>
+                    </div>
+                    <div class="profile-details-row">
+                        <div class="detail-group">
+                            <label>MOBILE NUMBER</label>
+                            <p id="profileMobile"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="profileEdit" class="profile-edit-form" style="display: none;">
+                    <form id="profileEditForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="editName">FULL NAME</label>
+                                <input type="text" id="editName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="editEmail">EMAIL ADDRESS</label>
+                                <input type="email" id="editEmail" readonly>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="editMobile">MOBILE NUMBER</label>
+                                <input type="text" id="editMobile" required>
+                            </div>
+                        </div>
+                        <div class="button-container">
+                            <button type="button" id="saveProfileBtn" class="action-btn">SAVE CHANGES</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="ordersSection" class="profile-section" style="display: none;">
+                <div class="profile-content-header"><h3>Orders</h3></div>
+                <div class="section-placeholder">
+                    <i class="fas fa-box-open"></i>
+                    <p>You have not placed any orders yet.</p>
+                </div>
+            </div>
+
+            <div id="wishlistSection" class="profile-section" style="display: none;">
+                <div class="profile-content-header"><h3>Wishlist</h3></div>
+                <div id="wishlistContainer" class="product-gallery">
+                    <div class="section-placeholder">
+                        <i class="fas fa-heart"></i>
+                        <p>Your wishlist is currently empty.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="addressesSection" class="profile-section" style="display: none;">
+                <div class="profile-content-header">
+                    <h3>Addresses</h3>
+                    <p id="addAddressBtn" class="edit-link">ADD NEW ADDRESS</p>
+                </div>
+                <div id="addressContainer" class="address-container">
+                    <div class="section-placeholder">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>You haven't added any addresses yet.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="reviewsSection" class="profile-section" style="display: none;">
+                <div class="profile-content-header"><h3>My Reviews & Ratings</h3></div>
+                <div id="reviewsContainer" class="reviews-container">
+                    <div class="section-placeholder">
+                        <i class="fas fa-star"></i>
+                        <p>You have not reviewed any products yet.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="couponsSection" class="profile-section" style="display: none;">
+                <div class="profile-content-header"><h3>Coupons</h3></div>
+                <div class="section-placeholder">
+                    <i class="fas fa-tags"></i>
+                    <p>You have no available coupons.</p>
+                </div>
+            </div>
+
+            <div id="savedCardsSection" class="profile-section" style="display: none;">
+                <div class="profile-content-header">
+                    <h3>Saved Cards</h3>
+                    <p id="addCardBtn" class="edit-link">ADD NEW CARD</p>
+                </div>
+                <div id="cardContainer" class="card-container">
+                    <div class="section-placeholder">
+                        <i class="fas fa-credit-card"></i>
+                        <p>You have no saved payment methods.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="logout-container">
+        <button id="logoutBtn" class="action-btn logout-btn">LOGOUT</button>
+    </div>
+</div>
+
+<div class="main-container checkout-container" id="checkoutPage" style="display: none;">
+    <div class="checkout-content">
+        <h2>Checkout</h2>
+        
+        <div class="checkout-card">
+            <div class="checkout-header">
+                <h3><i class="fas fa-map-marker-alt"></i> Delivery Address</h3>
+                <p id="changeAddressLink" class="edit-link">CHANGE</p>
+            </div>
+            <div id="selectedAddress">
+                <p>Please select a default address in your <a href="#" id="addressLinkFromCheckout">Profile</a>.</p>
+            </div>
+        </div>
+
+        <div class="checkout-card">
+            <h3><i class="fas fa-list-alt"></i> Order Summary (<span id="checkoutItemCount">0</span> Items)</h3>
+            <div id="checkoutItemsContainer"></div>
+        </div>
+
+        <div class="checkout-card coupon-section">
+            <h3><i class="fas fa-tag"></i> Apply Coupon</h3>
+            <div class="coupon-form">
+                <input type="text" id="couponInput" placeholder="Enter coupon code">
+                <button id="applyCouponBtn" class="action-btn">APPLY</button>
+            </div>
+            <p id="couponMessage"></p>
+        </div>
+
+        <div class="checkout-card price-details">
+            <h3><i class="fas fa-receipt"></i> Price Details</h3>
+            <div class="price-row"><span>Subtotal</span><span id="priceSubtotal">₹0</span></div>
+            <div class="price-row"><span>Shipping Fee</span><span id="priceShipping" class="free-shipping">FREE</span></div>
+            <div class="price-row"><span>Coupon Discount</span><span id="priceDiscount" class="discount-applied">- ₹0</span></div>
+            <div class="price-row total-row"><span>Order Total</span><span id="priceTotal">₹0</span></div>
+        </div>
+        
+        <div class="checkout-card payment-section">
+            <h3><i class="fas fa-credit-card"></i> Payment Options</h3>
+            <div class="payment-options-list">
+                <label><input type="radio" name="paymentOption" value="cod" checked> Cash on Delivery</label>
+                <label><input type="radio" name="paymentOption" value="card"> Credit/Debit Card</label>
+                <label><input type="radio" name="paymentOption" value="upi"> UPI</label>
+            </div>
+            <button id="placeOrderBtn" class="action-btn">PLACE ORDER</button>
+        </div>
+    </div>
+</div>
+
+<div class="main-container order-confirmation-container" id="orderConfirmationPage" style="display: none;">
+    <div class="confirmation-content">
+        <i class="fas fa-check-circle confirmation-icon"></i>
+        <h2>Order Placed Successfully!</h2>
+        <p>Your order <strong id="orderIdDisplay">#SHOPEASY12345</strong> has been confirmed and will be processed soon.</p>
+        <div class="delivery-eta">
+            <p>Estimated Delivery: <strong>2-5 Days</strong></p>
+        </div>
+        
+        <div class="confirmation-details-card">
+            <h3>Delivery To:</h3>
+            <div id="confirmationDeliveryAddress"></div>
+        </div>
+
+        <div class="confirmation-details-card">
+            <h3>Order Details:</h3>
+            <div id="confirmationOrderSummary"></div>
+            <div class="confirmation-total-row total-row">
+                <span>Final Amount Paid:</span>
+                <span id="confirmationTotal">₹0</span>
+            </div>
+        </div>
+
+        <button id="backToHomeBtn" class="action-btn">CONTINUE SHOPPING</button>
+    </div>
+</div>
+
+
+<div id="loginModal" class="modal login-modal">
+    <div class="modal-content auth-container">
+        <div class="auth-design">
+            <h2>Login</h2>
+            <p>Get access to your Orders, Wishlist and Recommendations.</p>
+        </div>
+        <div class="auth-form-area">
+            <span class="close-login" id="closeLogin">&times;</span>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit" class="action-btn">Login</button>
+            </form>
+            <p class="auth-switch">Don't have an account? <span id="showSignup" class="switch-link">Sign Up</span></p>
+        </div>
+    </div>
+</div>
+
+<div id="signupModal" class="modal login-modal">
+    <div class="modal-content auth-container">
+        <div class="auth-design">
+            <h2>Sign Up</h2>
+            <p>We'll help you create your account so you can start shopping!</p>
+        </div>
+        <div class="auth-form-area">
+            <span class="close-signup" id="closeSignup">&times;</span>
+            <form id="signupForm">
+                <input type="text" id="signupName" placeholder="Full Name" required>
+                <input type="email" id="signupEmail" placeholder="Email" required>
+                <input type="password" id="signupPassword" placeholder="Password" required>
+                <button type="submit" class="action-btn">Sign Up</button>
+            </form>
+            <p class="auth-switch">Already have an account? <span id="showLogin" class="switch-link">Login</span></p>
+        </div>
+    </div>
+</div>
+
+<div id="productModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeProduct">&times;</span>
+        <img id="modalImg" src="" alt="Product Image">
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+        <p>Price: <span id="modalPrice"></span></p>
+        <div class="modal-actions">
+            <button id="addToCartBtn" class="action-btn">Add to Cart</button>
+            <button id="buyNowBtn" class="action-btn buy-now-btn">Buy Now</button>
+        </div>
+        <button id="addToWishlistBtn" class="wishlist-btn"><i class="far fa-heart"></i> Add to Wishlist</button>
+    </div>
+</div>
+
+<div id="cartModal" class="modal">
+    <div class="modal-content">
+        <span class="close-cart" id="closeCart">&times;</span>
+        <h2>Shopping Cart</h2>
+        <div id="cartItems"></div>
+        <div class="cart-total">
+            <h3>Total: <span id="cartTotal">0</span></h3>
+            <button id="checkoutBtn">Checkout</button>
+        </div>
+    </div>
+</div>
+
+<div id="addressModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeAddress">&times;</span>
+        <h2 id="addressModalTitle">Add New Address</h2>
+        <form id="addressForm">
+            <input type="hidden" id="addressIndex" value="-1">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="addressEditName">Full Name</label>
+                    <input type="text" id="addressEditName" required>
+                </div>
+                <div class="form-group">
+                    <label for="addressEditMobile">Mobile Number</label>
+                    <input type="text" id="addressEditMobile" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="addressEditPincode">Pincode</label>
+                    <input type="text" id="addressEditPincode" required>
+                </div>
+                <div class="form-group">
+                    <label for="addressEditCity">City</label>
+                    <input type="text" id="addressEditCity" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="addressEditAddress">Address (House No., Building, Street)</label>
+                <textarea id="addressEditAddress" rows="3" required></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="addressEditState">State</label>
+                    <input type="text" id="addressEditState" required>
+                </div>
+                <div class="form-group"></div> 
+            </div>
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="isDefaultAddress">
+                <label for="isDefaultAddress">Set as default address</label>
+            </div>
+            <div class="button-container">
+                <button type="submit" id="saveAddressBtn" class="action-btn">SAVE ADDRESS</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="cardModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeCard">&times;</span>
+        <h2 id="cardModalTitle">Add New Card</h2>
+        <form id="cardForm">
+            <div class="form-group">
+                <label for="cardType">Card Type</label>
+                <div class="card-type-options">
+                    <label><input type="radio" name="cardType" value="credit" required> Credit Card</label>
+                    <label><input type="radio" name="cardType" value="debit"> Debit Card</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="cardNumber">Card Number</label>
+                <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" required>
+            </div>
+            <div class="form-group">
+                <label for="cardName">Name on Card</label>
+                <input type="text" id="cardName" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="cardExpiry">Expiry Date (MM/YY)</label>
+                    <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" required>
+                </div>
+                <div class="form-group">
+                    <label for="cardCVV">CVV</label>
+                    <input type="text" id="cardCVV" placeholder="CVV" maxlength="3" required>
+                </div>
+            </div>
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="isDefaultCard">
+                <label for="isDefaultCard">Set as default payment method</label>
+            </div>
+            <div class="button-container">
+                <button type="submit" id="saveCardBtn" class="action-btn">SAVE CARD</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="reviewModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeReviewModal">&times;</span>
+        <h2>Rate & Review Product</h2>
+        <h4 id="reviewProductName"></h4>
+        <form id="reviewForm">
+            <input type="hidden" id="reviewProductId">
+            <input type="hidden" id="reviewOrderId">
+            <div class="form-group">
+                <label for="reviewRating">Rating:</label>
+                <div class="rating-stars" id="reviewRatingStars">
+                    <i class="far fa-star" data-rating="1"></i>
+                    <i class="far fa-star" data-rating="2"></i>
+                    <i class="far fa-star" data-rating="3"></i>
+                    <i class="far fa-star" data-rating="4"></i>
+                    <i class="far fa-star" data-rating="5"></i>
+                </div>
+                <p id="selectedRatingText" style="margin-top: 5px; font-size: 0.9rem; color: #555;">0/5 Stars</p>
+            </div>
+            <div class="form-group">
+                <label for="reviewText">Your Review:</label>
+                <textarea id="reviewText" rows="4" placeholder="Share your experience..." required></textarea>
+            </div>
+            <button type="submit" class="action-btn">Submit Review</button>
+        </form>
+    </div>
+</div>
+<footer class="footer">
+    <div class="footer-column-main-info">
+        <h4>About</h4>
+        <ul>
+            <li><a href="#" id="aboutUsLinkFooter">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#" id="contactUsLinkFooter">Contact Us</a></li>
+            <li><a href="#">ShopEasy Stories</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-column">
+        <h4>Help</h4>
+        <ul>
+            <li><a href="#">Payments</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Cancellation & Returns</a></li>
+            <li><a href="#">FAQ</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-column">
+        <h4>Consumer Policy</h4>
+        <ul>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">Security</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Sitemap</a></li>
+            <li><a href="#">EPR Compliance</a></li>
+        </ul>
+    </div>
+    <div class="footer-column-main-info">
+        <div class="footer-address">
+            <h4>Mail Us:</h4>
+            <p>yourmailadress@gmail.com</p>
+        </div>
+        <div class="footer-social">
+            <h4>Social:</h4>
+            <a href="https://x.com/"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+            <a href="https://www-instagram-com/"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+    <div class="footer-column-main-info">
+        <div class="footer-address">
+            <h4>Registered Office Address:</h4>
+            <p>ShopEasy Internet Private Limited, <br>
+            Buildings Alyssa, Begonia & <br>
+            Clove Embassy Tech Village, <br>
+            National Highwat, Penamuluru Village, <br>
+            Vijayawada, 520010, <br>
+            Andhra Pradesh, India <br>
+            CIN : A51209KA2000PTC068107 <br>
+            Telephone: <a href="tel:08662479479">0866-2479479</a></p>
+        </div>
+    </div>
+    <div class="copyright-info">
+        <p>&copy; 2025 ShopEasy. All rights reserved. Designed By Sai Kishore</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
